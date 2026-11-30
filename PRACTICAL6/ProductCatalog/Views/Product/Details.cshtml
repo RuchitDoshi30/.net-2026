@@ -1,0 +1,42 @@
+@model ProductCatalog.Models.Product
+@{
+    ViewData["Title"] = Model.ProductName;
+}
+
+<div class="breadcrumb">
+    <a asp-controller="Product" asp-action="Index">&larr; Back to Catalog</a>
+</div>
+
+<section class="panel detail-card">
+    <div class="card-top">
+        <span class="tag">@Model.Category</span>
+        <span class="badge-green">In Stock (@Model.StockCount units)</span>
+    </div>
+
+    <h1 class="detail-title">@Model.ProductName</h1>
+    <p class="detail-desc">@Model.Description</p>
+
+    <div class="detail-specs">
+        <div class="spec-item">
+            <span class="spec-label">PRODUCT ID</span>
+            <span class="spec-val mono">#@Model.ProductId</span>
+        </div>
+        <div class="spec-item">
+            <span class="spec-label">SKU CODE</span>
+            <span class="spec-val mono">@Model.Sku</span>
+        </div>
+        <div class="spec-item">
+            <span class="spec-label">UNIT PRICE</span>
+            <span class="spec-val mono">&#8377;@Model.Price.ToString("N2")</span>
+        </div>
+        <div class="spec-item">
+            <span class="spec-label">CUSTOMER RATING</span>
+            <span class="spec-val">&#9733; @Model.Rating.ToString("0.0") / 5.0</span>
+        </div>
+    </div>
+
+    <div class="detail-actions">
+        <a class="btn btn-primary" asp-controller="Product" asp-action="Index">Browse More Products</a>
+        <a class="btn btn-secondary" asp-controller="Product" asp-action="Dashboard">Go to Dashboard</a>
+    </div>
+</section>

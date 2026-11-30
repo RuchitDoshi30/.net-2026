@@ -1,0 +1,68 @@
+@model List<ProductCatalog.Models.Product>
+@{
+    ViewData["Title"] = "Dashboard";
+    var categories = ViewBag.Categories as List<string> ?? new List<string>();
+}
+
+<section class="hero-card">
+    <div>
+        <span class="eyebrow">ASP.NET CORE MVC &bull; CONTROLLERS, MODELS, VIEWS &amp; ROUTING</span>
+        <h1>Curated Tech &amp; Workspace Catalog.</h1>
+        <p class="hero-sub">Browse hardware, peripherals, and workspace accessories organized cleanly through MVC routing and strongly typed Razor views.</p>
+        <div class="hero-actions">
+            <a class="btn btn-primary" asp-controller="Product" asp-action="Index">Browse Full Catalog &rarr;</a>
+            <a class="btn btn-secondary" asp-route="product_catalog" asp-route-category="Accessories">Explore Accessories</a>
+        </div>
+    </div>
+</section>
+
+<section class="kpi-grid">
+    <div class="kpi-card">
+        <div class="kpi-label">TOTAL PRODUCTS</div>
+        <div class="kpi-value">@ViewBag.TotalProducts</div>
+        <div class="kpi-note">Active catalog items</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">CATEGORIES</div>
+        <div class="kpi-value">@categories.Count</div>
+        <div class="kpi-note">Curated collections</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">UNITS AVAILABLE</div>
+        <div class="kpi-value">@ViewBag.TotalStock</div>
+        <div class="kpi-note">Ready to ship</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">AVERAGE PRICE</div>
+        <div class="kpi-value">&#8377;@(((decimal)ViewBag.AveragePrice).ToString("N0"))</div>
+        <div class="kpi-note">Across all items</div>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="panel-head">
+        <div>
+            <h2>Featured Highlights</h2>
+            <p class="muted">Select any item to view its routed detail page.</p>
+        </div>
+        <a class="link-btn" asp-controller="Product" asp-action="Index">View all products &rarr;</a>
+    </div>
+
+    <div class="product-grid">
+        @foreach (var item in Model)
+        {
+            <article class="product-card">
+                <div class="card-top">
+                    <span class="tag">@item.Category</span>
+                    <span class="mono sku">@item.Sku</span>
+                </div>
+                <h3>@item.ProductName</h3>
+                <p class="muted">@item.Description</p>
+                <div class="card-bottom">
+                    <span class="price">&#8377;@item.Price.ToString("N2")</span>
+                    <a class="btn btn-sm btn-outline" asp-controller="Product" asp-action="Details" asp-route-id="@item.ProductId">View Details</a>
+                </div>
+            </article>
+        }
+    </div>
+</section>

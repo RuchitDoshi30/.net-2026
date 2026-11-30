@@ -1,0 +1,79 @@
+@model IEnumerable<ProductCatalog.Models.Product>
+@{
+    ViewData["Title"] = "Product Catalog";
+    var categories = ViewBag.Categories as List<string> ?? new List<string>();
+    var selectedCategory = ViewBag.SelectedCategory as string ?? "All";
+    var searchQuery = ViewBag.SearchQuery as string ?? "";
+}
+
+<div class="page-head">
+    <div>
+        <span class="eyebrow">PRODUCT DIRECTORY</span>
+        <h1>Product Catalog</h1>
+        <p class="muted">Filter by category or search products using MVC query routing.</p>
+    </div>
+</div>
+
+<section class="panel filter-bar">
+    <div class="category-pills">
+        <a class="pill @(selectedCategory == "All" ? "active" : "")"
+           asp-controller="Product" asp-action="Index" asp-route-category="All" asp-route-search="@searchQuery">All</a>
+        @foreach (var cat in categories)
+        {
+            <a class="pill @(selectedCategory == cat ? "active" : "")"
+               asp-controller="Product" asp-action="Index" asp-route-category="@cat" asp-route-search="@searchQuery">@cat</a>
+        }
+    </div>
+
+    <form method="get" asp-controller="Product" asp-action="Index" class="search-form">
+        <input type="hidden" name="category" value="@selectedCategory" />
+        <input type="text" name="search" value="@searchQuery" placeholder="Search name or SKU..." class="input" />
+        <button type="submit" class="btn btn-primary btn-sm">Filter</button>
+    </form>
+</section>
+
+<section class="panel">
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>SKU</th>
+                    <th>Product Name</th>
+                    <th>Category</th>
+                    <th>Stock</th>
+                    <th>Price</th>
+                    <th class="text-right">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="7" class="empty-cell">No products matched your filter criteria.</td>
+                    </tr>
+                }
+                else
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="mono">#@item.ProductId</td>
+                            <td class="mono">@item.Sku</td>
+                            <td>
+                                <strong>@item.ProductName</strong>
+                                <div class="sub-text">&#9733; @item.Rating.ToString("0.0")</div>
+                            </td>
+                            <td><span class="tag">@item.Category</span></td>
+                            <td>@item.StockCount units</td>
+                            <td class="mono">&#8377;@item.Price.ToString("N2")</td>
+                            <td class="text-right">
+                                <a class="btn btn-sm btn-outline" asp-controller="Product" asp-action="Details" asp-route-id="@item.ProductId">View Details</a>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

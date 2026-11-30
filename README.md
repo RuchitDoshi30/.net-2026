@@ -13,12 +13,13 @@ Welcome to the **.NET Technology (DNT) Lab Practicals Repository**. This reposit
 | **Practical 3** | Expense Tracking Module | Exception Handling (`try-catch-finally`, Custom Exceptions, `throw`) | [View Practical 3](./PRACTICAL3/README.md) |
 | **Practical 4** | Online Event Registration Portal | ASP.NET Controls, Tag Helpers, Data Annotation Validations (`[Required]`, `[EmailAddress]`, `[Compare]`, `[Range]`, `[RegularExpression]`) | [View Practical 4](./PRACTICAL4/README.md) |
 | **Practical 5** | Academic Calendar & Leave Management Portal | ASP.NET Web Forms (.NET 4.8), Rich Controls (`Calendar`, `GridView`, `DetailsView`, `ListBox`), Session State, Cookies ("Remember Me"), Validation Controls, Master Pages | [View Practical 5](./PRACTICAL5/README.md) |
+| **Practical 6** | Product Catalog Application | ASP.NET Core MVC (.NET 9), Controllers, Strongly Typed Models, Razor Views, Custom & Convention Routing | [View Practical 6](./PRACTICAL6/README.md) |
 
 ---
 
 ## 🛠️ Structure & Guidelines
 
-Each practical folder (`PRACTICAL1`, `PRACTICAL2`, `PRACTICAL3`, `PRACTICAL4`, `PRACTICAL5`) contains:
+Each practical folder (`PRACTICAL1` through `PRACTICAL6`) contains:
 - **Source Code**: C# and ASP.NET source code implementation.
 - **`README.md`**: Complete practical objective, theoretical concept breakdown, execution guide, sample output, and Viva Preparation Notes.
 - **`*.csproj` / `*.sln`**: Visual Studio and .NET project configuration files.
