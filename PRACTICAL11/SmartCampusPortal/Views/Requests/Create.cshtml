@@ -1,0 +1,80 @@
+@model SmartCampusPortal.Models.ServiceRequest
+@{
+    ViewData["Title"] = "New request";
+}
+
+<div class="breadcrumb"><a asp-action="Index">&larr; All requests</a></div>
+
+<section class="panel create-layout">
+    <div class="create-info">
+        <span class="eyebrow">WE'RE HERE TO HELP</span>
+        <h1>What needs taking care of?</h1>
+        <p class="muted">Tell us a little about what's happening. The right campus team will pick it up.</p>
+        <div class="tip-box">
+            <strong>Good to know</strong>
+            <p class="sub-text">Include a building and room number if you can. It helps us get there sooner.</p>
+        </div>
+    </div>
+
+    <form asp-action="Create" method="post" class="create-form">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="field-error"></div>
+
+        <div class="form-group">
+            <label asp-for="Title" class="field-label"></label>
+            <input asp-for="Title" class="input" placeholder="e.g. AC is not working in classroom" />
+            <span asp-validation-for="Title" class="field-error"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Description" class="field-label"></label>
+            <textarea asp-for="Description" rows="3" class="input" placeholder="Describe the issue clearly..."></textarea>
+            <span asp-validation-for="Description" class="field-error"></span>
+        </div>
+
+        <div class="field-grid">
+            <div class="form-group">
+                <label asp-for="Category" class="field-label"></label>
+                <select asp-for="Category" class="input">
+                    <option value="Maintenance">Maintenance</option>
+                    <option value="IT & AV">IT &amp; AV</option>
+                    <option value="Network">Network</option>
+                    <option value="Electrical">Electrical</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label asp-for="Priority" class="field-label"></label>
+                <select asp-for="Priority" class="input">
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Location" class="field-label"></label>
+            <input asp-for="Location" class="input" placeholder="e.g. Main Building - Room 205" />
+            <span asp-validation-for="Location" class="field-error"></span>
+        </div>
+
+        <div class="field-grid">
+            <div class="form-group">
+                <label asp-for="RequesterName" class="field-label"></label>
+                <input asp-for="RequesterName" class="input" placeholder="Your full name" />
+                <span asp-validation-for="RequesterName" class="field-error"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="RequesterEmail" class="field-label"></label>
+                <input asp-for="RequesterEmail" class="input" placeholder="student@marwadiuniversity.ac.in" />
+                <span asp-validation-for="RequesterEmail" class="field-error"></span>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+            <button type="submit" class="btn btn-primary">Send request &rarr;</button>
+        </div>
+    </form>
+</section>

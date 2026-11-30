@@ -1,0 +1,57 @@
+@model List<SmartCampusPortal.Models.ServiceRequest>
+@{
+    ViewData["Title"] = "Service requests";
+    var search = ViewBag.Search as string ?? "";
+    var status = ViewBag.Status as string ?? "All";
+}
+
+<section class="page-head-row">
+    <div>
+        <span class="eyebrow">CAMPUS SERVICE DESK</span>
+        <h1>Service requests</h1>
+        <p class="muted">Search and track reports from across campus.</p>
+    </div>
+    <a asp-action="Create" class="btn btn-primary">+ New request</a>
+</section>
+
+<section class="panel filter-panel">
+    <form method="get" asp-action="Index" class="filter-bar">
+        <input type="text" name="search" value="@search" class="input" placeholder="Search title, location, or requester" />
+        <select name="status" class="input select-sm">
+            <option value="All" selected="@(status == "All")">All statuses</option>
+            <option value="Submitted" selected="@(status == "Submitted")">Submitted</option>
+            <option value="In Progress" selected="@(status == "In Progress")">In Progress</option>
+            <option value="Resolved" selected="@(status == "Resolved")">Resolved</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Filter</button>
+    </form>
+</section>
+
+<div class="count-note">@Model.Count request(s) found</div>
+
+<section class="panel">
+    <div class="request-list">
+        @if (!Model.Any())
+        {
+            <div class="empty-cell">No service requests matched your criteria.</div>
+        }
+        else
+        {
+            foreach (var r in Model)
+            {
+                <a asp-action="Details" asp-route-id="@r.Id" class="request-row">
+                    <div>
+                        <strong>@r.Title</strong>
+                        <div class="sub-text">@r.Category &bull; @r.Location &bull; @r.RequesterName</div>
+                    </div>
+                    <div class="row-badges">
+                        <span class="pill-prio prio-@r.Priority.ToLower()">@r.Priority</span>
+                        <span class="pill-status status-@r.Status.ToLower().Replace(" ", "-")">@r.Status</span>
+                        <span class="sub-text">@r.CreatedAt</span>
+                        <span class="arrow">&rarr;</span>
+                    </div>
+                </a>
+            }
+        }
+    </div>
+</section>

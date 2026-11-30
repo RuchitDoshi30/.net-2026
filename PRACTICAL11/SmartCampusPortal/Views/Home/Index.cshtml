@@ -1,0 +1,71 @@
+@model List<SmartCampusPortal.Models.ServiceRequest>
+@{
+    ViewData["Title"] = "Campus services";
+}
+
+<section class="hero-green">
+    <div class="hero-copy">
+        <span class="hero-eyebrow">&#9679; SMART CAMPUS SERVICE PORTAL</span>
+        <h1>Campus, taken care of.</h1>
+        <p>One place to report an issue, request a service, and follow it through to resolution.</p>
+        <a asp-controller="Requests" asp-action="Create" class="btn btn-light">Submit a service request &rarr;</a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+        <div class="art-building">
+            <div class="win"></div><div class="win"></div><div class="win"></div>
+            <div class="win"></div><div class="win"></div><div class="win"></div>
+            <div class="win"></div><div class="win"></div><div class="win"></div>
+        </div>
+    </div>
+</section>
+
+<section class="kpi-grid">
+    <div class="kpi-card">
+        <div class="kpi-label">All requests</div>
+        <div class="kpi-value">@ViewBag.TotalCount</div>
+        <div class="kpi-note">&bull; Logged on campus</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">Awaiting action</div>
+        <div class="kpi-value">@ViewBag.AwaitingCount</div>
+        <div class="kpi-note"><span class="dot-amber"></span> Submitted</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">In progress</div>
+        <div class="kpi-value">@ViewBag.InProgressCount</div>
+        <div class="kpi-note"><span class="dot-blue"></span> Being worked on</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">Resolved</div>
+        <div class="kpi-value">@ViewBag.ResolvedCount</div>
+        <div class="kpi-note"><span class="dot-green"></span> Completed</div>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="panel-head">
+        <div>
+            <span class="eyebrow">KEEP AN EYE ON IT</span>
+            <h2>Recent requests</h2>
+        </div>
+        <a asp-controller="Requests" asp-action="Index" class="link-btn">View all requests &rarr;</a>
+    </div>
+
+    <div class="request-list">
+        @foreach (var r in Model)
+        {
+            <a asp-controller="Requests" asp-action="Details" asp-route-id="@r.Id" class="request-row">
+                <div>
+                    <strong>@r.Title</strong>
+                    <div class="sub-text">@r.Category &bull; @r.Location &bull; @r.RequesterName</div>
+                </div>
+                <div class="row-badges">
+                    <span class="pill-prio prio-@r.Priority.ToLower()">@r.Priority</span>
+                    <span class="pill-status status-@r.Status.ToLower().Replace(" ", "-")">@r.Status</span>
+                    <span class="sub-text">@r.CreatedAt</span>
+                    <span class="arrow">&rarr;</span>
+                </div>
+            </a>
+        }
+    </div>
+</section>

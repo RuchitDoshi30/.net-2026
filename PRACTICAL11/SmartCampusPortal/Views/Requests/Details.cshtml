@@ -1,0 +1,65 @@
+@model SmartCampusPortal.Models.ServiceRequest
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+@if (TempData["Banner"] is string msg)
+{
+    <div class="alert-banner">@msg</div>
+}
+
+<div class="breadcrumb"><a asp-action="Index">&larr; All requests</a></div>
+
+<section class="details-grid">
+    <div class="panel">
+        <div class="panel-head">
+            <span class="eyebrow">REQUEST #@Model.Id.ToString("D4")</span>
+            <span class="pill-status status-@Model.Status.ToLower().Replace(" ", "-")">@Model.Status</span>
+        </div>
+        <h1>@Model.Title</h1>
+        <p class="sub-text">@Model.Category &bull; @Model.Location &bull; @Model.Priority priority</p>
+
+        <div class="detail-block">
+            <span class="eyebrow">WHAT HAPPENED</span>
+            <p>@Model.Description</p>
+        </div>
+
+        <div class="detail-block">
+            <span class="eyebrow">SUBMITTED BY</span>
+            <strong>@Model.RequesterName</strong>
+            <div class="sub-text mono">@Model.RequesterEmail</div>
+        </div>
+    </div>
+
+    <aside class="side-stack">
+        <div class="panel">
+            <span class="eyebrow">REQUEST ACTIVITY</span>
+            <div class="activity-item">
+                <span class="dot-green"></span>
+                <div>
+                    <strong>Request submitted</strong>
+                    <div class="sub-text">@Model.CreatedAt</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel">
+            <span class="eyebrow">SERVICE TEAM</span>
+            <strong>@Model.Category</strong>
+            <p class="sub-text">The relevant campus team has been notified. You can follow updates here or via <code>/api/requests/@Model.Id</code>.</p>
+        </div>
+
+        <div class="panel">
+            <span class="eyebrow">UPDATE STATUS</span>
+            <form asp-action="UpdateStatus" asp-route-id="@Model.Id" method="post" class="status-form">
+                @Html.AntiForgeryToken()
+                <select name="status" class="input">
+                    <option value="Submitted" selected="@(Model.Status == "Submitted")">Submitted</option>
+                    <option value="In Progress" selected="@(Model.Status == "In Progress")">In Progress</option>
+                    <option value="Resolved" selected="@(Model.Status == "Resolved")">Resolved</option>
+                </select>
+                <button type="submit" class="btn btn-primary btn-full">Save status</button>
+            </form>
+        </div>
+    </aside>
+</section>

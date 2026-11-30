@@ -1,0 +1,8 @@
+@{
+    ViewData["Title"] = "Error";
+}
+<div class="panel">
+    <h1>Something went wrong</h1>
+    <p class="muted">Request ID: <span class="mono">@ViewBag.RequestId</span></p>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Return Home</a>
+</div>
