@@ -16,12 +16,13 @@ Welcome to the **.NET Technology (DNT) Lab Practicals Repository**. This reposit
 | **Practical 6** | Product Catalog Application | ASP.NET Core MVC (.NET 9), Controllers, Strongly Typed Models, Razor Views, Custom & Convention Routing | [View Practical 6](./PRACTICAL6/README.md) |
 | **Practical 7** | Feedback Management Module | ASP.NET Core MVC (.NET 9), Layouts, Partial Views (`_FeedbackFields`), HTML Helpers (`BeginForm`, `TextBoxFor`), Client & Server Validation | [View Practical 7](./PRACTICAL7/README.md) |
 | **Practical 8** | Inventory Management Module | ASP.NET Core MVC (.NET 9), ADO.NET (`SqliteConnection`, `SqliteCommand`, `SqliteDataReader`), Parameterized CRUD Operations | [View Practical 8](./PRACTICAL8/README.md) |
+| **Practical 9** | Placement Dashboard | ASP.NET Core MVC (.NET 9), Data Controls, Filtering, Department Analytics, Printable Outcomes Report & CSV Export | [View Practical 9](./PRACTICAL9/README.md) |
 
 ---
 
 ## 🛠️ Structure & Guidelines
 
-Each practical folder (`PRACTICAL1` through `PRACTICAL8`) contains:
+Each practical folder (`PRACTICAL1` through `PRACTICAL9`) contains:
 - **Source Code**: C# and ASP.NET source code implementation.
 - **`README.md`**: Complete practical objective, theoretical concept breakdown, execution guide, sample output, and Viva Preparation Notes.
 - **`*.csproj` / `*.sln`**: Visual Studio and .NET project configuration files.

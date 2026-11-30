@@ -1,0 +1,164 @@
+@model PlacementDashboard.Models.PlacementDashboardViewModel
+@{
+    ViewData["Title"] = "Placement dashboard";
+    var maxPipeline = Math.Max(1, new[] { Model.PlacedCount, Model.OfferCount, Model.InterviewCount, Model.AppliedCount }.Max());
+}
+
+<section class="page-head-row">
+    <div>
+        <span class="eyebrow">CAREER SERVICES / OVERVIEW</span>
+        <h1>Every next step, in one place.</h1>
+        <p class="muted">A live view of student outcomes, hiring activity, and the teams shaping your next graduating class.</p>
+    </div>
+    <div class="head-actions">
+        <a asp-action="Report" class="btn btn-outline">View report</a>
+        <a asp-action="ExportCsv" class="btn btn-primary">&darr; Export data</a>
+    </div>
+</section>
+
+<section class="kpi-grid">
+    <div class="kpi-card">
+        <div class="kpi-label">STUDENTS TRACKED</div>
+        <div class="kpi-value">@Model.TotalTracked</div>
+        <div class="kpi-note">in the graduating cohort</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">SUCCESSFULLY PLACED</div>
+        <div class="kpi-value">@Model.SuccessfullyPlaced <span class="muted-sm">/ @Model.TotalTracked</span></div>
+        <div class="kpi-note">@Model.PlacementRatePercent% placement rate</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">OFFERS IN HAND</div>
+        <div class="kpi-value">@Model.OffersInHand</div>
+        <div class="kpi-note">placed or offer received</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">AVERAGE PACKAGE</div>
+        <div class="kpi-value">&#8377;@Model.AveragePackageLpa.ToString("0.0") <span class="muted-sm">LPA</span></div>
+        <div class="kpi-note">among placed students</div>
+    </div>
+</section>
+
+<section class="chart-grid">
+    <div class="panel">
+        <div class="panel-head-sm">
+            <div>
+                <span class="eyebrow">PLACEMENT RATE</span>
+                <h2>Progress by department</h2>
+            </div>
+            <span class="sub-text">&#9679; Placed</span>
+        </div>
+        <div class="dept-list">
+            @foreach (var d in Model.DepartmentStats)
+            {
+                <div class="dept-row">
+                    <div class="dept-top">
+                        <span>@d.Department</span>
+                        <span class="mono">@d.PlacedCount / @d.TotalCount</span>
+                    </div>
+                    <div class="bar-track">
+                        <div class="bar-fill" style="width: @d.RatePercent%"></div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="panel">
+        <div class="panel-head-sm">
+            <div>
+                <span class="eyebrow">HIRING PIPELINE</span>
+                <h2>Where things stand</h2>
+            </div>
+            <span class="sub-text">&#9679; Live</span>
+        </div>
+        <div class="pipeline-bars">
+            @{
+                var stages = new[]
+                {
+                    ("Placed", Model.PlacedCount, "stage-dark"),
+                    ("Offer", Model.OfferCount, "stage-green"),
+                    ("Interview", Model.InterviewCount, "stage-amber"),
+                    ("Applied", Model.AppliedCount, "stage-slate")
+                };
+            }
+            @foreach (var (label, count, cls) in stages)
+            {
+                var h = (int)Math.Round((double)count * 120 / maxPipeline);
+                <div class="pipe-col">
+                    <span class="pipe-val">@count</span>
+                    <div class="pipe-bar @cls" style="height: @(Math.Max(14, h))px"></div>
+                    <span class="pipe-lbl">@label</span>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="panel-head">
+        <div>
+            <span class="eyebrow">STUDENT RECORDS</span>
+            <h2>Placement activity <span class="count-pill">@Model.Records.Count</span></h2>
+        </div>
+        <form method="get" asp-action="Index" class="filter-controls">
+            <input type="text" name="search" value="@Model.Search" placeholder="Search student, company..." class="input" />
+            <select name="department" class="input select-sm">
+                <option value="All">All departments</option>
+                @foreach (var dept in Model.Departments)
+                {
+                    <option value="@dept" selected="@(Model.SelectedDepartment == dept)">@dept</option>
+                }
+            </select>
+            <select name="status" class="input select-sm">
+                <option value="All">All statuses</option>
+                @foreach (var st in Model.Statuses)
+                {
+                    <option value="@st" selected="@(Model.SelectedStatus == st)">@st</option>
+                }
+            </select>
+            <button type="submit" class="btn btn-primary btn-sm">Apply</button>
+        </form>
+    </div>
+
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>STUDENT</th>
+                    <th>DEPARTMENT</th>
+                    <th>COMPANY &amp; ROLE</th>
+                    <th>PACKAGE</th>
+                    <th>STATUS</th>
+                    <th>UPDATED</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var r in Model.Records)
+                {
+                    var badgeClass = r.Status switch
+                    {
+                        "Placed" => "badge-green",
+                        "Offer Received" => "badge-blue",
+                        "Interviewing" => "badge-amber",
+                        _ => "badge-slate"
+                    };
+                    <tr>
+                        <td>
+                            <strong>@r.StudentName</strong>
+                            <div class="sub-text mono">@r.StudentId</div>
+                        </td>
+                        <td>@r.Department</td>
+                        <td>
+                            <strong>@r.Company</strong>
+                            <div class="sub-text">@r.Role</div>
+                        </td>
+                        <td class="mono">&#8377;@r.PackageLpa.ToString("0.0") LPA</td>
+                        <td><span class="status-badge @badgeClass">@r.Status</span></td>
+                        <td class="sub-text">@r.UpdatedOn</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

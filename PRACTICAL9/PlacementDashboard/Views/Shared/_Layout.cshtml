@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Launchpad</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="topbar no-print">
+        <div class="container topbar-inner">
+            <a class="brand" asp-controller="Placement" asp-action="Index">
+                <span class="brand-badge">L</span>
+                <span>launchpad.</span>
+            </a>
+            <nav class="nav-links">
+                <a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "active" : "")"
+                   asp-controller="Placement" asp-action="Index">Dashboard</a>
+                <a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Report" ? "active" : "")"
+                   asp-controller="Placement" asp-action="Report">Reports</a>
+                <span class="cohort-pill">&#9679; PLACEMENTS 2026</span>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container page-main">
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer no-print">
+        <div class="container footer-inner">
+            <span>launchpad. &bull; Placement Data Controls &amp; Outcomes Reporting</span>
+            <span>01CE1523 &bull; Practical 9</span>
+        </div>
+    </footer>
+</body>
+</html>

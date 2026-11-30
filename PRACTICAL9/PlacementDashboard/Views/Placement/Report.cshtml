@@ -1,0 +1,102 @@
+@model PlacementDashboard.Models.PlacementDashboardViewModel
+@{
+    ViewData["Title"] = "Placement outcomes report";
+}
+
+<div class="report-toolbar no-print">
+    <a asp-action="Index" class="breadcrumb-link">&larr; Back to dashboard</a>
+    <div class="head-actions">
+        <a asp-action="ExportCsv" class="btn btn-outline btn-sm">&darr; Export CSV</a>
+        <button type="button" onclick="window.print()" class="btn btn-primary btn-sm">Print report</button>
+    </div>
+</div>
+
+<section class="panel report-sheet">
+    <header class="report-header">
+        <div>
+            <span class="eyebrow">LAUNCHPAD / CAREER SERVICES</span>
+            <h1>Placement outcomes report</h1>
+            <p class="muted">Graduating cohort &bull; 2026</p>
+        </div>
+        <div class="report-meta">
+            <span class="eyebrow">GENERATED</span>
+            <strong>@DateTime.Now.ToString("dd MMM yyyy")</strong>
+            <div class="sub-text">Placement summary</div>
+        </div>
+    </header>
+
+    <div class="report-kpis">
+        <div class="rkpi">
+            <span class="kpi-label">STUDENTS TRACKED</span>
+            <div class="rkpi-val">@Model.TotalTracked</div>
+        </div>
+        <div class="rkpi">
+            <span class="kpi-label">PLACED</span>
+            <div class="rkpi-val">@Model.SuccessfullyPlaced <span class="muted-sm">(@Model.PlacementRatePercent%)</span></div>
+        </div>
+        <div class="rkpi">
+            <span class="kpi-label">OFFERS IN HAND</span>
+            <div class="rkpi-val">@Model.OffersInHand</div>
+        </div>
+        <div class="rkpi">
+            <span class="kpi-label">AVERAGE PACKAGE</span>
+            <div class="rkpi-val">&#8377;@Model.AveragePackageLpa.ToString("0.0") <span class="muted-sm">LPA</span></div>
+        </div>
+    </div>
+
+    <div class="report-section">
+        <div class="report-sec-head">
+            <span class="eyebrow">01 / OUTCOMES</span>
+            <span class="sub-text">@Model.Records.Count RECORDS</span>
+        </div>
+        <h2>Student placement register</h2>
+
+        <div class="table-wrap">
+            <table class="data-table compact-table">
+                <thead>
+                    <tr>
+                        <th>STUDENT ID</th>
+                        <th>STUDENT</th>
+                        <th>DEPARTMENT</th>
+                        <th>COMPANY</th>
+                        <th>ROLE</th>
+                        <th>CTC (LPA)</th>
+                        <th>STATUS</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var r in Model.Records)
+                    {
+                        <tr>
+                            <td class="mono">@r.StudentId</td>
+                            <td><strong>@r.StudentName</strong></td>
+                            <td>@r.Department</td>
+                            <td>@r.Company</td>
+                            <td>@r.Role</td>
+                            <td class="mono">@r.PackageLpa.ToString("0.0")</td>
+                            <td>@r.Status</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="report-section">
+        <span class="eyebrow">02 / DEPARTMENT BREAKDOWN</span>
+        <h2>Placement rate by department</h2>
+
+        <div class="dept-summary-grid">
+            @foreach (var d in Model.DepartmentStats)
+            {
+                <div class="dept-summary-card">
+                    <div>
+                        <strong>@d.Department</strong>
+                        <div class="sub-text">@d.PlacedCount of @d.TotalCount students placed</div>
+                    </div>
+                    <span class="dept-pct">@d.RatePercent%</span>
+                </div>
+            }
+        </div>
+    </div>
+</section>
