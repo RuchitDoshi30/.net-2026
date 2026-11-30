@@ -1,0 +1,62 @@
+@model InventoryManagement.Models.InventoryItem
+@{
+    ViewData["Title"] = Model.ProductName;
+}
+
+<div class="breadcrumb"><a asp-action="Index">&larr; Back to Inventory</a></div>
+
+<section class="panel form-card">
+    <div class="panel-head">
+        <div>
+            <span class="eyebrow">PRODUCT DETAILS</span>
+            <h1>@Model.ProductName</h1>
+            <span class="tag">@Model.Category</span>
+        </div>
+        <span class="@(Model.IsLowStock ? "badge-warn" : "badge-green")">
+            @(Model.IsLowStock ? "Low stock" : "In stock")
+        </span>
+    </div>
+
+    @if (TempData["Banner"] is string msg)
+    {
+        <div class="alert-banner">&#10003; @msg</div>
+    }
+
+    <div class="detail-specs">
+        <div>
+            <span class="kpi-label">SKU</span>
+            <div class="spec-val mono">@Model.Sku</div>
+        </div>
+        <div>
+            <span class="kpi-label">UNIT PRICE</span>
+            <div class="spec-val mono">&#8377;@Model.UnitPrice.ToString("N2")</div>
+        </div>
+        <div>
+            <span class="kpi-label">QUANTITY AVAILABLE</span>
+            <div class="spec-val">@Model.Quantity units</div>
+        </div>
+        <div>
+            <span class="kpi-label">REORDER LEVEL</span>
+            <div class="spec-val">@Model.ReorderLevel units</div>
+        </div>
+        <div>
+            <span class="kpi-label">SUPPLIER</span>
+            <div class="spec-val">@Model.Supplier</div>
+        </div>
+        <div>
+            <span class="kpi-label">STOCK VALUE</span>
+            <div class="spec-val mono">&#8377;@Model.StockValue.ToString("N2")</div>
+        </div>
+    </div>
+
+    <div class="detail-actions-row">
+        <div class="left-actions">
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit product</a>
+            <a asp-action="Index" class="btn btn-secondary">All products</a>
+        </div>
+        <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="inline-form">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="link-danger">Delete product</button>
+        </form>
+    </div>
+</section>

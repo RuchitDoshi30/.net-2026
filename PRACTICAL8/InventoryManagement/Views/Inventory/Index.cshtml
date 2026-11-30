@@ -1,0 +1,109 @@
+@model List<InventoryManagement.Models.InventoryItem>
+@{
+    ViewData["Title"] = "Inventory";
+    var search = ViewBag.Search as string ?? "";
+}
+
+@if (TempData["Banner"] is string msg)
+{
+    <div class="alert-banner">@msg</div>
+}
+
+<section class="page-head-row">
+    <div>
+        <span class="eyebrow">INVENTORY OVERVIEW</span>
+        <h1>Your stock, at a glance.</h1>
+        <p class="muted">Keep track of products, quantities, and the details that keep your stockroom moving.</p>
+    </div>
+    <a class="btn btn-primary" asp-action="Create">+ Add product</a>
+</section>
+
+<section class="kpi-grid">
+    <div class="kpi-card">
+        <div class="kpi-label">ALL ITEMS</div>
+        <div class="kpi-value">@ViewBag.TotalItems</div>
+        <div class="kpi-note">unique products</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">UNITS IN STOCK</div>
+        <div class="kpi-value">@ViewBag.TotalUnits</div>
+        <div class="kpi-note">across all products</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">STOCK VALUE</div>
+        <div class="kpi-value">&#8377;@(((decimal)ViewBag.TotalValue).ToString("N2"))</div>
+        <div class="kpi-note">total inventory value</div>
+    </div>
+    <div class="kpi-card">
+        <div class="kpi-label">RESTOCK SOON</div>
+        <div class="kpi-value">@ViewBag.LowStockCount</div>
+        <div class="kpi-note">at or below reorder level</div>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="panel-head">
+        <div>
+            <span class="eyebrow">PRODUCT CATALOG</span>
+            <h2>All products <span class="count-pill">@Model.Count</span></h2>
+        </div>
+        <form method="get" asp-action="Index" class="search-form">
+            <input type="text" name="search" value="@search" placeholder="Search products..." class="input" />
+            <button type="submit" class="btn btn-secondary btn-sm">Search</button>
+        </form>
+    </div>
+
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>PRODUCT</th>
+                    <th>SKU</th>
+                    <th>CATEGORY</th>
+                    <th>IN STOCK</th>
+                    <th>UNIT PRICE</th>
+                    <th>SUPPLIER</th>
+                    <th class="text-right">ACTIONS</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="7" class="empty-cell">No inventory records matched your search.</td>
+                    </tr>
+                }
+                else
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <a class="row-link" asp-action="Details" asp-route-id="@item.Id">@item.ProductName</a>
+                                @if (item.IsLowStock)
+                                {
+                                    <span class="badge-warn">Low stock</span>
+                                }
+                            </td>
+                            <td class="mono">@item.Sku</td>
+                            <td>@item.Category</td>
+                            <td>
+                                <strong>@item.Quantity</strong>
+                                <span class="sub-text">/ @item.ReorderLevel min</span>
+                            </td>
+                            <td class="mono">&#8377;@item.UnitPrice.ToString("N2")</td>
+                            <td>@item.Supplier</td>
+                            <td class="text-right action-cell">
+                                <a class="link-action" asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+                                <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="inline-form">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="link-danger">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

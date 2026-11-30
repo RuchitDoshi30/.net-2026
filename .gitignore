@@ -13,3 +13,5 @@ obj/
 .idea/
 *.swp
 *.suo
+*.db
+**/App_Data/

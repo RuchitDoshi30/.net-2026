@@ -1,0 +1,61 @@
+@model InventoryManagement.Models.InventoryItem
+@{
+    ViewData["Title"] = "Edit product";
+}
+
+<div class="breadcrumb"><a asp-action="Index">&larr; Back to Inventory</a></div>
+
+<section class="panel form-card">
+    <span class="eyebrow">UPDATE INVENTORY ITEM</span>
+    <h1>Edit @Model.ProductName</h1>
+    <p class="muted">Modify product details and save changes via parameterized ADO.NET UPDATE.</p>
+
+    <form asp-action="Edit" asp-route-id="@Model.Id" method="post" class="grid-form">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
+        <div asp-validation-summary="ModelOnly" class="val-summary"></div>
+
+        <div class="field-grid">
+            <div class="form-group">
+                <label asp-for="ProductName" class="field-label"></label>
+                <input asp-for="ProductName" class="input" />
+                <span asp-validation-for="ProductName" class="field-error"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Sku" class="field-label"></label>
+                <input asp-for="Sku" class="input" />
+                <span asp-validation-for="Sku" class="field-error"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Category" class="field-label"></label>
+                <input asp-for="Category" class="input" />
+                <span asp-validation-for="Category" class="field-error"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Supplier" class="field-label"></label>
+                <input asp-for="Supplier" class="input" />
+                <span asp-validation-for="Supplier" class="field-error"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Quantity" class="field-label"></label>
+                <input asp-for="Quantity" type="number" class="input" />
+                <span asp-validation-for="Quantity" class="field-error"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ReorderLevel" class="field-label"></label>
+                <input asp-for="ReorderLevel" type="number" class="input" />
+                <span asp-validation-for="ReorderLevel" class="field-error"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="UnitPrice" class="field-label"></label>
+                <input asp-for="UnitPrice" type="number" step="0.01" class="input" />
+                <span asp-validation-for="UnitPrice" class="field-error"></span>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+    </form>
+</section>
