@@ -1,0 +1,9 @@
+@{
+    ViewBag.Title = "Error";
+}
+
+<div class="panel">
+    <h1>Something went wrong</h1>
+    <p class="muted">Request ID: <span class="mono">@ViewBag.RequestId</span></p>
+    @Html.ActionLink("Return to Feedback Form", "Index", "Feedback", null, new { @class = "btn btn-primary" })
+</div>

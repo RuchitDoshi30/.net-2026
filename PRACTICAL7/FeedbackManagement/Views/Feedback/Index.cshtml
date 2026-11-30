@@ -1,0 +1,52 @@
+@model FeedbackManagement.Models.Feedback
+@{
+    ViewBag.Title = "Feedback Form";
+}
+
+<section class="split-layout">
+    <div class="panel form-panel">
+        <span class="eyebrow">MVC LAYOUT &bull; PARTIAL VIEW &bull; HTML HELPERS &amp; VALIDATION</span>
+        <h1>Share Your Feedback</h1>
+        <p class="muted">Please complete the form below. Fields are rendered via a strongly typed partial view using ASP.NET MVC HTML Helpers and Data Annotation validation.</p>
+
+        @using (Html.BeginForm("Index", "Feedback", FormMethod.Post, new { @class = "feedback-form" }))
+        {
+            @Html.AntiForgeryToken()
+            @Html.ValidationSummary(false, "", new { @class = "val-summary" })
+
+            @await Html.PartialAsync("_FeedbackFields", Model)
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Submit Feedback &rarr;</button>
+                @Html.ActionLink("View Feedback Log", "History", "Feedback", null, new { @class = "btn btn-secondary" })
+            </div>
+        }
+    </div>
+
+    <aside class="side-stack">
+        <div class="panel stat-card">
+            <div class="stat-label">SUBMISSIONS RECORDED</div>
+            <div class="stat-value">@ViewBag.RecentCount</div>
+            <div class="muted">Verified responses</div>
+        </div>
+        <div class="panel stat-card">
+            <div class="stat-label">AVERAGE RATING</div>
+            <div class="stat-value">@(((double)(ViewBag.AverageRating ?? 0.0)).ToString("0.0")) / 5</div>
+            <div class="muted">Overall satisfaction score</div>
+        </div>
+        <div class="panel info-card">
+            <h3>Validation Rules Active</h3>
+            <ul>
+                <li>Full Name: Required, 2–50 characters</li>
+                <li>Email: Required, valid email format</li>
+                <li>Category &amp; Rating: Required (1–5 scale)</li>
+                <li>Comments: Required, 5–500 characters</li>
+            </ul>
+        </div>
+    </aside>
+</section>
+
+@section Scripts {
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
+}

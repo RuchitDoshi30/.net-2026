@@ -1,0 +1,40 @@
+@model IEnumerable<FeedbackManagement.Models.Feedback>
+@{
+    ViewBag.Title = "Feedback Log";
+}
+
+<div class="page-head">
+    <span class="eyebrow">FEEDBACK SUBMISSIONS</span>
+    <h1>Feedback Log</h1>
+    <p class="muted">Submitted entries collected during the active session.</p>
+</div>
+
+<section class="panel">
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Category</th>
+                    <th>Rating</th>
+                    <th>Comments</th>
+                    <th>Submitted</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td><strong>@item.Name</strong></td>
+                        <td class="mono">@item.Email</td>
+                        <td><span class="tag">@item.Category</span></td>
+                        <td>&#9733; @item.Rating / 5</td>
+                        <td>@item.Comments</td>
+                        <td class="mono">@item.SubmittedAt.ToString("dd MMM yyyy")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

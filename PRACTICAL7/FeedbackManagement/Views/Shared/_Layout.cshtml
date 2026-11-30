@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title - Feedback Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a class="brand" href="@Url.Action("Index", "Feedback")">
+                <span class="brand-badge">F</span>
+                <span>voicebox.</span>
+            </a>
+            <nav class="nav-links">
+                @Html.ActionLink("Submit Feedback", "Index", "Feedback", null,
+                    new { @class = "nav-link " + (ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "active" : "") })
+                @Html.ActionLink("Feedback Log", "History", "Feedback", null,
+                    new { @class = "nav-link " + (ViewContext.RouteData.Values["action"]?.ToString() == "History" ? "active" : "") })
+            </nav>
+        </div>
+    </header>
+
+    <main class="container page-main">
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span>voicebox. &bull; MVC Layout, Partial View &amp; Validation</span>
+            <span>01CE1523 &bull; Practical 7</span>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

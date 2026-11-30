@@ -1,0 +1,54 @@
+@model FeedbackManagement.Models.Feedback
+
+<div class="field-grid">
+    <div class="form-group">
+        @Html.LabelFor(m => m.Name, new { @class = "field-label" })
+        @Html.TextBoxFor(m => m.Name, new { @class = "input", placeholder = "Enter your full name" })
+        @Html.ValidationMessageFor(m => m.Name, "", new { @class = "field-error" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Email, new { @class = "field-label" })
+        @Html.TextBoxFor(m => m.Email, new { @class = "input", placeholder = "student@marwadiuniversity.ac.in" })
+        @Html.ValidationMessageFor(m => m.Email, "", new { @class = "field-error" })
+    </div>
+</div>
+
+<div class="field-grid">
+    <div class="form-group">
+        @Html.LabelFor(m => m.Category, new { @class = "field-label" })
+        @Html.DropDownListFor(m => m.Category,
+            new SelectList(new[]
+            {
+                new SelectListItem { Text = "Select category", Value = "" },
+                new SelectListItem { Text = "Course Content", Value = "Course Content" },
+                new SelectListItem { Text = "Lab Infrastructure", Value = "Lab Infrastructure" },
+                new SelectListItem { Text = "Faculty Support", Value = "Faculty Support" },
+                new SelectListItem { Text = "Portal Experience", Value = "Portal Experience" }
+            }, "Value", "Text"),
+            new { @class = "input" })
+        @Html.ValidationMessageFor(m => m.Category, "", new { @class = "field-error" })
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(m => m.Rating, new { @class = "field-label" })
+        @Html.DropDownListFor(m => m.Rating,
+            new SelectList(new[]
+            {
+                new SelectListItem { Text = "Select rating", Value = "" },
+                new SelectListItem { Text = "1 - Poor", Value = "1" },
+                new SelectListItem { Text = "2 - Fair", Value = "2" },
+                new SelectListItem { Text = "3 - Good", Value = "3" },
+                new SelectListItem { Text = "4 - Very Good", Value = "4" },
+                new SelectListItem { Text = "5 - Excellent", Value = "5" }
+            }, "Value", "Text"),
+            new { @class = "input" })
+        @Html.ValidationMessageFor(m => m.Rating, "", new { @class = "field-error" })
+    </div>
+</div>
+
+<div class="form-group">
+    @Html.LabelFor(m => m.Comments, new { @class = "field-label" })
+    @Html.TextAreaFor(m => m.Comments, 4, 40, new { @class = "input textarea", placeholder = "Share specific feedback (5 to 500 characters)..." })
+    @Html.ValidationMessageFor(m => m.Comments, "", new { @class = "field-error" })
+</div>

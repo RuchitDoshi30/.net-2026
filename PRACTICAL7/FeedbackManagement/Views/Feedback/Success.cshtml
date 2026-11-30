@@ -1,0 +1,39 @@
+@model FeedbackManagement.Models.Feedback
+@{
+    ViewBag.Title = "Feedback Submitted";
+}
+
+<section class="panel success-card">
+    <div class="badge-green">Submission Confirmed</div>
+    <h1>Feedback Submitted Successfully!</h1>
+    <p class="muted">@ViewBag.Message</p>
+
+    <div class="summary-grid">
+        <div class="summary-item">
+            <span class="stat-label">FULL NAME</span>
+            <span class="summary-val">@Model.Name</span>
+        </div>
+        <div class="summary-item">
+            <span class="stat-label">EMAIL ADDRESS</span>
+            <span class="summary-val mono">@Model.Email</span>
+        </div>
+        <div class="summary-item">
+            <span class="stat-label">CATEGORY</span>
+            <span class="summary-val">@Model.Category</span>
+        </div>
+        <div class="summary-item">
+            <span class="stat-label">RATING</span>
+            <span class="summary-val">&#9733; @Model.Rating / 5</span>
+        </div>
+    </div>
+
+    <div class="comment-box">
+        <span class="stat-label">COMMENTS</span>
+        <p>@Model.Comments</p>
+    </div>
+
+    <div class="form-actions">
+        @Html.ActionLink("Submit Another Feedback", "Index", "Feedback", null, new { @class = "btn btn-primary" })
+        @Html.ActionLink("View All Feedback", "History", "Feedback", null, new { @class = "btn btn-secondary" })
+    </div>
+</section>
